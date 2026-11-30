@@ -10,7 +10,7 @@ Summary:	Light WWW browser with CSS support
 Summary(pl.UTF-8):	Lekka przeglądarka WWW z obsługą CSS
 Name:		netsurf
 Version:	3.11
-Release:	4
+Release:	5
 License:	GPL v2 with OpenSSL exception (code), MIT (artwork)
 Group:		Applications/Networking
 Source0:	http://download.netsurf-browser.org/netsurf/releases/source/%{name}-%{version}-src.tar.gz
@@ -49,6 +49,7 @@ BuildRequires:	netsurf-buildsystem >= 1.10
 BuildRequires:	nsgenbind >= 0.9
 BuildRequires:	perl-HTML-Parser
 BuildRequires:	pkgconfig
+BuildRequires:	rpm-build >= 4.6
 BuildRequires:	sed >= 4.0
 BuildRequires:	utf8proc-devel >= 2.4.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -67,6 +68,7 @@ wykorzystanie zasobów, z zachowaniem dużej szybkości.
 Summary:	NetSurf - common files
 Summary(pl.UTF-8):	NetSurf - pliki wspólne
 Group:		Applications/Networking
+BuildArch:	noarch
 
 %description common
 NetSurf - common files.
@@ -80,16 +82,16 @@ Summary(pl.UTF-8):	Wersja GTK+ przeglądarki WWW NetSurf
 Group:		Applications/Networking
 Requires(post,postun):	desktop-file-utils
 Requires:	%{name}-common = %{version}-%{release}
-Requires:	libCSS >= 0.9.2
-Requires:	libdom >= 0.4.2
-Requires:	libhubbub >= 0.3.8
-Requires:	libnsbmp >= 0.1.7
-Requires:	libnsgif >= 1.0.0
-Requires:	libnspsl >= 0.1.7
-Requires:	libparserutils >= 0.2.5
-Requires:	libsvgtiny >= 0.1.8
-Requires:	libwapcaplet >= 0.4.3
-Requires:	utf8proc >= 2.4.0
+Requires:	libCSS%{?_isa} >= 0.9.2
+Requires:	libdom%{?_isa} >= 0.4.2
+Requires:	libhubbub%{?_isa} >= 0.3.8
+Requires:	libnsbmp%{?_isa} >= 0.1.7
+Requires:	libnsgif%{?_isa} >= 1.0.0
+Requires:	libnspsl%{?_isa} >= 0.1.7
+Requires:	libparserutils%{?_isa} >= 0.2.5
+Requires:	libsvgtiny%{?_isa} >= 0.1.8
+Requires:	libwapcaplet%{?_isa} >= 0.4.3
+Requires:	utf8proc%{?_isa} >= 2.4.0
 
 %description gtk
 NetSurf is a multi-platform lightweight web browser. Its aim is to
@@ -110,17 +112,17 @@ Summary:	NetSurf web browser - SDL (framebuffer aware) version
 Summary(pl.UTF-8):	Wersja SDL (obsługująca framebuffer) przeglądarki WWW NetSurf
 Group:		Applications/Networking
 Requires:	%{name}-common = %{version}-%{release}
-Requires:	libCSS >= 0.9.2
-Requires:	libdom >= 0.4.2
-Requires:	libhubbub >= 0.3.8
-Requires:	libnsbmp >= 0.1.7
-Requires:	libnsfb >= 0.2.2
-Requires:	libnsgif >= 1.0.0
-Requires:	libnspsl >= 0.1.7
-Requires:	libparserutils >= 0.2.5
-Requires:	libsvgtiny >= 0.1.8
-Requires:	libwapcaplet >= 0.4.3
-Requires:	utf8proc >= 2.4.0
+Requires:	libCSS%{?_isa} >= 0.9.2
+Requires:	libdom%{?_isa} >= 0.4.2
+Requires:	libhubbub%{?_isa} >= 0.3.8
+Requires:	libnsbmp%{?_isa} >= 0.1.7
+Requires:	libnsfb%{?_isa} >= 0.2.2
+Requires:	libnsgif%{?_isa} >= 1.0.0
+Requires:	libnspsl%{?_isa} >= 0.1.7
+Requires:	libparserutils%{?_isa} >= 0.2.5
+Requires:	libsvgtiny%{?_isa} >= 0.1.8
+Requires:	libwapcaplet%{?_isa} >= 0.4.3
+Requires:	utf8proc%{?_isa} >= 2.4.0
 Suggests:	fonts-TTF-DejaVu
 
 %description sdl
