@@ -1,4 +1,5 @@
 #
+# TODO: qt
 # Conditional build:
 %bcond_with	gstreamer	# GStreamer-based video support
 %bcond_without	js		# JavaScript support
@@ -9,44 +10,43 @@
 Summary:	Light WWW browser with CSS support
 Summary(pl.UTF-8):	Lekka przeglądarka WWW z obsługą CSS
 Name:		netsurf
-Version:	3.11
-Release:	5
+Version:	3.13
+Release:	1
 License:	GPL v2 with OpenSSL exception (code), MIT (artwork)
 Group:		Applications/Networking
 Source0:	http://download.netsurf-browser.org/netsurf/releases/source/%{name}-%{version}-src.tar.gz
-# Source0-md5:	d4a8c61cea7d507aa6633f4ab99980c9
+# Source0-md5:	47d389aaf2c075f135fc80b763f25758
 Source1:	%{name}.desktop
 Patch0:		nsfb-ldflags.patch
 Patch1:		%{name}-link.patch
 Patch3:		optflags.patch
 Patch4:		fixes.patch
-Patch5:		%{name}-utf8proc.patch
 URL:		http://netsurf-browser.org/
 BuildRequires:	curl-devel
 BuildRequires:	freetype-devel >= 2
 %{?with_gstreamer:BuildRequires:	gstreamer0.10-devel >= 0.10}
-BuildRequires:	gtk+2-devel >= 2.0
-BuildRequires:	libCSS-devel >= 0.9.2
-BuildRequires:	libdom-devel >= 0.4.2
+BuildRequires:	gtk+3-devel >= 3.2.24
+BuildRequires:	libCSS-devel >= 0.9.3
+BuildRequires:	libdom-devel >= 0.5.0
 %{?with_pdf:BuildRequires:	libharu-devel}
-BuildRequires:	libhubbub-devel >= 0.3.8
+BuildRequires:	libhubbub-devel >= 0.4.0
 %{?with_libjxl:BuildRequires:	libjxl-devel}
 BuildRequires:	libjpeg-devel
-BuildRequires:	libnsbmp-devel >= 0.1.7
-BuildRequires:	libnsfb-devel >= 0.2.2
-BuildRequires:	libnsgif-devel >= 1.0.0
-BuildRequires:	libnslog-devel >= 0.1.3
-BuildRequires:	libnspsl-devel >= 0.1.7
-BuildRequires:	libnsutils-devel >= 0.1.1
-BuildRequires:	libparserutils-devel >= 0.2.5
+BuildRequires:	libnsbmp-devel >= 0.1.8
+BuildRequires:	libnsfb-devel >= 0.2.3
+BuildRequires:	libnsgif-devel >= 1.0.1
+BuildRequires:	libnslog-devel >= 0.1.4
+BuildRequires:	libnspsl-devel >= 0.1.8
+BuildRequires:	libnsutils-devel >= 0.1.2
+BuildRequires:	libparserutils-devel >= 0.2.6
 BuildRequires:	libpng-devel
 BuildRequires:	librsvg-devel
-BuildRequires:	libsvgtiny-devel >= 0.1.8
-BuildRequires:	libwapcaplet-devel >= 0.4.3
+BuildRequires:	libsvgtiny-devel >= 0.1.9
+BuildRequires:	libwapcaplet-devel >= 0.4.4
 %{?with_webp:BuildRequires:	libwebp-devel}
 BuildRequires:	openssl-devel
-BuildRequires:	netsurf-buildsystem >= 1.10
-BuildRequires:	nsgenbind >= 0.9
+BuildRequires:	netsurf-buildsystem >= 1.11
+BuildRequires:	nsgenbind >= 0.10
 BuildRequires:	perl-HTML-Parser
 BuildRequires:	pkgconfig
 BuildRequires:	rpm-build >= 4.6
@@ -82,15 +82,15 @@ Summary(pl.UTF-8):	Wersja GTK+ przeglądarki WWW NetSurf
 Group:		Applications/Networking
 Requires(post,postun):	desktop-file-utils
 Requires:	%{name}-common = %{version}-%{release}
-Requires:	libCSS%{?_isa} >= 0.9.2
-Requires:	libdom%{?_isa} >= 0.4.2
-Requires:	libhubbub%{?_isa} >= 0.3.8
-Requires:	libnsbmp%{?_isa} >= 0.1.7
-Requires:	libnsgif%{?_isa} >= 1.0.0
-Requires:	libnspsl%{?_isa} >= 0.1.7
-Requires:	libparserutils%{?_isa} >= 0.2.5
-Requires:	libsvgtiny%{?_isa} >= 0.1.8
-Requires:	libwapcaplet%{?_isa} >= 0.4.3
+Requires:	libCSS%{?_isa} >= 0.9.3
+Requires:	libdom%{?_isa} >= 0.5.0
+Requires:	libhubbub%{?_isa} >= 0.4.0
+Requires:	libnsbmp%{?_isa} >= 0.1.8
+Requires:	libnsgif%{?_isa} >= 1.0.1
+Requires:	libnspsl%{?_isa} >= 0.1.8
+Requires:	libparserutils%{?_isa} >= 0.2.6
+Requires:	libsvgtiny%{?_isa} >= 0.1.9
+Requires:	libwapcaplet%{?_isa} >= 0.4.4
 Requires:	utf8proc%{?_isa} >= 2.4.0
 
 %description gtk
@@ -112,16 +112,16 @@ Summary:	NetSurf web browser - SDL (framebuffer aware) version
 Summary(pl.UTF-8):	Wersja SDL (obsługująca framebuffer) przeglądarki WWW NetSurf
 Group:		Applications/Networking
 Requires:	%{name}-common = %{version}-%{release}
-Requires:	libCSS%{?_isa} >= 0.9.2
-Requires:	libdom%{?_isa} >= 0.4.2
-Requires:	libhubbub%{?_isa} >= 0.3.8
-Requires:	libnsbmp%{?_isa} >= 0.1.7
-Requires:	libnsfb%{?_isa} >= 0.2.2
-Requires:	libnsgif%{?_isa} >= 1.0.0
-Requires:	libnspsl%{?_isa} >= 0.1.7
-Requires:	libparserutils%{?_isa} >= 0.2.5
-Requires:	libsvgtiny%{?_isa} >= 0.1.8
-Requires:	libwapcaplet%{?_isa} >= 0.4.3
+Requires:	libCSS%{?_isa} >= 0.9.3
+Requires:	libdom%{?_isa} >= 0.5.0
+Requires:	libhubbub%{?_isa} >= 0.4.0
+Requires:	libnsbmp%{?_isa} >= 0.1.8
+Requires:	libnsfb%{?_isa} >= 0.2.3
+Requires:	libnsgif%{?_isa} >= 1.0.1
+Requires:	libnspsl%{?_isa} >= 0.1.8
+Requires:	libparserutils%{?_isa} >= 0.2.6
+Requires:	libsvgtiny%{?_isa} >= 0.1.9
+Requires:	libwapcaplet%{?_isa} >= 0.4.4
 Requires:	utf8proc%{?_isa} >= 2.4.0
 Suggests:	fonts-TTF-DejaVu
 
@@ -145,13 +145,13 @@ Ten pakiet zawiera wersję SDL, obsługującą framebuffer.
 %patch -P1 -p1
 %patch -P3 -p1
 %patch -P4 -p1
-%patch -P5 -p1
 
 cat << EOF > Makefile.config
 NETSURF_FB_FONTLIB := freetype
 NETSURF_FB_FONTPATH := %{_datadir}/fonts/TTF
 NETSURF_USE_NSSVG := YES
 NETSURF_USE_RSVG := YES
+NETSURF_GTK_MAJOR := 3
 %{?with_webp:NETSURF_USE_WEBP := YES}
 %{?with_gstreamer:NETSURF_USE_VIDEO := YES}
 %{?with_pdf:NETSURF_USE_HARU_PDF := YES}
@@ -183,7 +183,7 @@ export LDFLAGS="%{rpmldflags}"
 	OPTLDFLAGS="%{rpmldflags}" \
 	PREFIX=%{_prefix} \
 	Q='' \
-	TARGET=gtk2
+	TARGET=gtk
 
 %{__make} \
 	OPTFLAGS="%{rpmcflags} -Wno-error=unused-but-set-variable -D_GNU_SOURCE" \
@@ -198,7 +198,7 @@ rm -rf $RPM_BUILD_ROOT
 %{__make} install \
 	Q='' \
 	PREFIX=%{_prefix} \
-	TARGET=gtk2 \
+	TARGET=gtk \
 	DESTDIR=$RPM_BUILD_ROOT
 
 
@@ -213,7 +213,7 @@ cp -p %{SOURCE1} $RPM_BUILD_ROOT%{_desktopdir}
 
 # compatibility with older PLD packages
 ln -sf netsurf-fb $RPM_BUILD_ROOT%{_bindir}/nsfb
-ln -sf netsurf-gtk2 $RPM_BUILD_ROOT%{_bindir}/nsgtk
+ln -sf netsurf-gtk3 $RPM_BUILD_ROOT%{_bindir}/nsgtk
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -250,7 +250,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files gtk
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_bindir}/netsurf-gtk2
+%attr(755,root,root) %{_bindir}/netsurf-gtk3
 %attr(755,root,root) %{_bindir}/nsgtk
 %{_desktopdir}/netsurf.desktop
 
