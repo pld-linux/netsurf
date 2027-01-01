@@ -1,8 +1,8 @@
 #
-# TODO: qt
 # Conditional build:
 %bcond_without	fb		# fb frontend (nsfb/SDL based)
 %bcond_without	gtk		# GTK+ (3) frontend
+%bcond_with	qt		# Qt (6) frontend (seems unfinished, install not implemented)
 %bcond_with	gstreamer	# GStreamer-based video support
 %bcond_without	js		# JavaScript support
 %bcond_without	libjxl		# JPEG-XL image support via libjxl
@@ -24,6 +24,11 @@ Patch1:		%{name}-link.patch
 Patch3:		optflags.patch
 Patch4:		fixes.patch
 URL:		https://netsurf-browser.org/
+%if %{with qt}
+BuildRequires:	Qt6Core-devel >= 6
+BuildRequires:	Qt6Gui-devel >= 6
+BuildRequires:	Qt6Widgets-devel >= 6
+%endif
 BuildRequires:	curl-devel
 BuildRequires:	freetype-devel >= 2
 %{?with_gstreamer:BuildRequires:	gstreamer0.10-devel >= 0.10}
@@ -51,6 +56,7 @@ BuildRequires:	netsurf-buildsystem >= 1.11
 BuildRequires:	nsgenbind >= 0.10
 BuildRequires:	perl-HTML-Parser
 BuildRequires:	pkgconfig
+%{?with_qt:BuildRequires:	qt6-build >= 6}
 BuildRequires:	rpm-build >= 4.6
 BuildRequires:	sed >= 4.0
 BuildRequires:	utf8proc-devel >= 2.4.0
@@ -182,7 +188,6 @@ export LDFLAGS="%{rpmldflags}"
 
 %if %{with gtk}
 %{__make} \
-	OPTFLAGS="%{rpmcflags} -Wno-error=unused-but-set-variable -D_GNU_SOURCE" \
 	OPTLDFLAGS="%{rpmldflags}" \
 	PREFIX=%{_prefix} \
 	Q='' \
@@ -191,11 +196,22 @@ export LDFLAGS="%{rpmldflags}"
 
 %if %{with fb}
 %{__make} \
-	OPTFLAGS="%{rpmcflags} -Wno-error=unused-but-set-variable -D_GNU_SOURCE" \
 	OPTLDFLAGS="%{rpmldflags}" \
 	PREFIX=%{_prefix} \
 	Q='' \
 	TARGET=framebuffer
+%endif
+
+%if %{with qt}
+# Qt built with QT_REDUCE_RELOCATIONS requires PIC
+export CFLAGS="%{rpmcflags} -Wno-error=unused-but-set-variable -D_GNU_SOURCE -fPIC"
+export CXXFLAGS="%{rpmcxxflags} -Wno-error=unused-but-set-variable -D_GNU_SOURCE -fPIC"
+
+%{__make} \
+	OPTLDFLAGS="%{rpmldflags}" \
+	PREFIX=%{_prefix} \
+	Q='' \
+	TARGET=qt
 %endif
 
 %install
@@ -224,6 +240,14 @@ cp -p %{SOURCE1} $RPM_BUILD_ROOT%{_desktopdir}
 
 # compatibility with older PLD packages
 ln -sf netsurf-fb $RPM_BUILD_ROOT%{_bindir}/nsfb
+%endif
+
+%if %{with qt}
+%{__make} install \
+	Q='' \
+	PREFIX=%{_prefix} \
+	TARGET=qt \
+	DESTDIR=$RPM_BUILD_ROOT
 %endif
 
 %clean
