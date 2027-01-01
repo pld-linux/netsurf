@@ -1,6 +1,8 @@
 #
 # TODO: qt
 # Conditional build:
+%bcond_without	fb		# fb frontend (nsfb/SDL based)
+%bcond_without	gtk		# GTK+ (3) frontend
 %bcond_with	gstreamer	# GStreamer-based video support
 %bcond_without	js		# JavaScript support
 %bcond_without	libjxl		# JPEG-XL image support via libjxl
@@ -25,7 +27,7 @@ URL:		https://netsurf-browser.org/
 BuildRequires:	curl-devel
 BuildRequires:	freetype-devel >= 2
 %{?with_gstreamer:BuildRequires:	gstreamer0.10-devel >= 0.10}
-BuildRequires:	gtk+3-devel >= 3.2.24
+%{?with_gtk:BuildRequires:	gtk+3-devel >= 3.2.24}
 BuildRequires:	libCSS-devel >= 0.9.3
 BuildRequires:	libdom-devel >= 0.5.0
 %{?with_pdf:BuildRequires:	libharu-devel}
@@ -33,7 +35,7 @@ BuildRequires:	libhubbub-devel >= 0.4.0
 %{?with_libjxl:BuildRequires:	libjxl-devel}
 BuildRequires:	libjpeg-devel
 BuildRequires:	libnsbmp-devel >= 0.1.8
-BuildRequires:	libnsfb-devel >= 0.2.3
+%{?with_fb:BuildRequires:	libnsfb-devel >= 0.2.3}
 BuildRequires:	libnsgif-devel >= 1.0.1
 BuildRequires:	libnslog-devel >= 0.1.4
 BuildRequires:	libnspsl-devel >= 0.1.8
@@ -178,42 +180,51 @@ export LDFLAGS="%{rpmldflags}"
 
 # make -j1 or it won't find libwapcaplet/libwapcaplet.h
 
+%if %{with gtk}
 %{__make} \
 	OPTFLAGS="%{rpmcflags} -Wno-error=unused-but-set-variable -D_GNU_SOURCE" \
 	OPTLDFLAGS="%{rpmldflags}" \
 	PREFIX=%{_prefix} \
 	Q='' \
 	TARGET=gtk
+%endif
 
+%if %{with fb}
 %{__make} \
 	OPTFLAGS="%{rpmcflags} -Wno-error=unused-but-set-variable -D_GNU_SOURCE" \
 	OPTLDFLAGS="%{rpmldflags}" \
 	PREFIX=%{_prefix} \
 	Q='' \
 	TARGET=framebuffer
+%endif
 
 %install
 rm -rf $RPM_BUILD_ROOT
 
+%if %{with gtk}
 %{__make} install \
 	Q='' \
 	PREFIX=%{_prefix} \
 	TARGET=gtk \
 	DESTDIR=$RPM_BUILD_ROOT
 
+# compatibility with older PLD packages
+ln -sf netsurf-gtk3 $RPM_BUILD_ROOT%{_bindir}/nsgtk
 
+install -d $RPM_BUILD_ROOT%{_desktopdir}
+cp -p %{SOURCE1} $RPM_BUILD_ROOT%{_desktopdir}
+%endif
+
+%if %{with fb}
 %{__make} install \
 	Q='' \
 	PREFIX=%{_prefix} \
 	TARGET=framebuffer \
 	DESTDIR=$RPM_BUILD_ROOT
 
-install -d $RPM_BUILD_ROOT{%{_desktopdir},%{_pixmapsdir}}
-cp -p %{SOURCE1} $RPM_BUILD_ROOT%{_desktopdir}
-
 # compatibility with older PLD packages
 ln -sf netsurf-fb $RPM_BUILD_ROOT%{_bindir}/nsfb
-ln -sf netsurf-gtk3 $RPM_BUILD_ROOT%{_bindir}/nsgtk
+%endif
 
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -248,13 +259,17 @@ rm -rf $RPM_BUILD_ROOT
 %lang(nl) %{_datadir}/%{name}/nl
 %lang(zh_CN) %{_datadir}/%{name}/zh_CN
 
+%if %{with gtk}
 %files gtk
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_bindir}/netsurf-gtk3
 %attr(755,root,root) %{_bindir}/nsgtk
 %{_desktopdir}/netsurf.desktop
+%endif
 
+%if %{with fb}
 %files sdl
 %defattr(644,root,root,755)
 %attr(755,root,root) %{_bindir}/netsurf-fb
 %attr(755,root,root) %{_bindir}/nsfb
+%endif
